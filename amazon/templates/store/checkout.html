@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<center >
+    <h2>CHECKOUT</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">PLACE ORDER</button>
+    </form>
+    </center>
+{% endblock %}

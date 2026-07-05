@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body{
+        background-color: black;
+    }
+    .products{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+</style>
+<center><h1 style="background-color:white; color:black; border-radius: 50px; width: 500px;">R.N.S STORES 🏢</h1></center>
+<center>
+<form method="get">
+<input type="text" name="q" placeholder="search for products" id="" style="border-radius: 50px; ">
+<button type="submit" style="border-radius: 50px;">SEARCH</button>
+</center>
+</form>
+<br>
+<div class="products">
+{% for product in products %}
+    <img src="{{ product.image.url }}" alt="{{product.name}}" width="200px" height="200px" style="background-color: whitesmoke; border-radius: 50px ; width: 200px; height: 200px;">
+    <div>
+        <h3>{{ product.name }}</h3>
+        <p style="color: green;">PRICE: ₹{{ product.price }}</p>
+        <a href="{% url 'product_detail' product.id %}"><button>VIEW 👁️</button></a>
+        </div>
+    <br>
+{% endfor %}
+ 
+{% endblock %}
+</center>

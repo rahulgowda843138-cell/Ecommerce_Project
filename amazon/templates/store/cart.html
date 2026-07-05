@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<center><h1 style="background-color: antiquewhite; border-radius: 50px; width: 250px;">CART 🛒 </h1>
+<style>
+        body{
+            background-color: aquamarine;
+        }
+    </style>
+{% if cart_items %}
+    {% for item in cart_items %}
+        <div>
+                <img src="{{ item.product.image.url }}" alt="{{product.name}}" width="200px" height="200px" style="background-color: white;">
+            <h3>{{ item.product.name }}</h3>
+            <p>Price: ₹{{ item.product.price }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Total: ₹{{ item.total }}</p>
+
+            <a href="{% url 'increase' item.product.id %}"> <button>➕</button></a>
+            <a href="{% url 'decrease' item.product.id %}"><button>➖</button></a>
+            <a href="{% url 'remove' item.product.id %}"><button>Remove 🗑️</button> </a>
+            <hr>
+        </div>
+    {% endfor %}
+    <h2>TOTAL : ₹{{ final_amount }}</h2>
+{% else %}
+    <p>Cart is empty!</p>
+{% endif %}
+<a href="{% url 'checkout' %}"><button style="background-color: rgb(0, 180, 156); border-radius: 50px;" >PLACE ORDER ✔️</button></a>
+{% endblock %}
+</center>
